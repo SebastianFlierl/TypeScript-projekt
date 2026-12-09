@@ -1,0 +1,61 @@
+{
+  "modell": "Samsung S24",
+  "speicher": 256,
+  "displaygroesse": 6.2,
+  "akku": {
+    "kapazitaet": 5000,
+    "ladestand": 100,
+    "ladezyklen": 0
+  },
+  "apps": [
+    {
+      "name": "YouTube",
+      "version": "1.0",
+      "verbrauch": 400,
+      "laeuft": true,
+      "logo": null
+    },
+    {
+      "name": "Spotify",
+      "version": "2.0",
+      "verbrauch": 150,
+      "laeuft": true,
+      "logo": null
+    },
+    {
+      "name": "WhatsApp",
+      "version": "3.0",
+      "verbrauch": 50,
+      "laeuft": true,
+      "logo": null
+    },
+    {
+      "name": "Tiktok",
+      "version": "4",
+      "verbrauch": 100,
+      "laeuft": false,
+      "logo": null
+    },
+    {
+      "name": "Instagram",
+      "version": "7",
+      "verbrauch": 70,
+      "laeuft": false,
+      "logo": null
+    },
+    {
+      "name": "ChatGPT",
+      "version": "7",
+      "verbrauch": 200,
+      "laeuft": false,
+      "logo": null
+    },
+    {
+      "name": "Snapchat",
+      "version": "6",
+      "verbrauch": 60,
+      "laeuft": false,
+      "logo": null
+    }
+  ]
+}

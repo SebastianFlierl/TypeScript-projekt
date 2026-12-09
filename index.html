@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket OS · Smartphone Manager</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#10121a;color:#f5f5fa;font-size:15px}*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:18px;background:radial-gradient(ellipse at 50% 40%,#282a3e 0%,#151720 45%,#0d0f15 85%)}button,input{font:inherit}button{cursor:pointer;color:inherit}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid #b2b8ff;outline-offset:3px}button:hover:not(:disabled){filter:brightness(1.13)}.stage{width:min(410px,100%);display:flex;flex-direction:column;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:650;letter-spacing:.24em;text-transform:uppercase;color:#b1b1c7}.brand i{width:7px;height:7px;border-radius:50%;background:#a6a4ff;box-shadow:0 0 12px #a6a4ff}.phone{width:100%;height:min(790px,calc(100dvh - 100px));min-height:540px;position:relative;padding:7px;border:1px solid #535766;border-radius:48px;background:linear-gradient(145deg,#535766,#1e202b 33%,#414552 75%,#171923);box-shadow:0 30px 75px #0009,0 0 0 2px #11131a, inset 0 0 0 2px #1f222b}.phone:before,.phone:after{content:"";position:absolute;right:-4px;width:3px;background:#626575;border-radius:0 3px 3px 0}.phone:before{top:116px;height:60px}.phone:after{top:198px;height:34px}.screen{height:100%;position:relative;overflow:hidden;border-radius:40px;border:3px solid #090b12;background:#171b28;display:flex;flex-direction:column;isolation:isolate}.screen:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 85% 4%,#e0c0ea 0%,#8c86d1 22%,transparent 55%),radial-gradient(ellipse at 7% 55%,#535ba8 0%,transparent 62%),linear-gradient(156deg,#222749 22%,#383367 59%,#151c38 100%);transition:opacity .2s}.screen.in-app:before{opacity:0}.status{height:43px;flex-shrink:0;display:flex;justify-content:space-between;align-items:center;padding:4px 20px 0;font-size:12px;font-weight:650;position:relative;z-index:3}.camera{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:15px;height:15px;border-radius:50%;background:#090b12;box-shadow:inset 0 0 0 3px #111420}.status-right{display:flex;align-items:center;gap:6px}.status-right svg{width:15px;height:15px}.battery-symbol{width:24px;height:12px;border:1px solid #eee;border-radius:3px;padding:2px;position:relative}.battery-symbol:after{content:"";position:absolute;right:-3px;top:3px;width:2px;height:4px;border-radius:0 1px 1px 0;background:#eee}.battery-fill{height:100%;width:0;background:#e9f9ef;border-radius:1px}.content{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent}.home{padding:10px 20px 12px;min-height:100%;display:flex;flex-direction:column;gap:20px}.greeting{margin:0}.date{font-size:12px;font-weight:600;letter-spacing:.02em;color:#e3def3;margin-bottom:4px}.greeting h1{font-size:35px;line-height:1.04;letter-spacing:-.05em;margin:0;font-weight:620}.widget{display:flex;align-items:center;gap:13px;border:1px solid #ffffff36;background:#13182e55;backdrop-filter:blur(16px);border-radius:24px;padding:13px 15px;box-shadow:0 5px 16px #0e11242b;text-align:left;width:100%}.ring{width:61px;height:61px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#b8f5d6 var(--charge,0%),#ffffff25 0);position:relative}.ring:before{content:"";position:absolute;inset:5px;border-radius:50%;background:#323650}.ring span{position:relative;font-size:15px;font-weight:700}.widget-info{flex:1;min-width:0}.widget-info strong{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.widget-info small{color:#e0ddef;font-size:11px;display:block;margin-top:3px}.widget-arrow{font-size:19px;color:#dfdcf1}.home-section{display:flex;flex-direction:column;gap:9px}.section-title{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#e0ddef;margin:0 2px}.app-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px 6px}.app-tile{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;font-size:10px;font-weight:550;white-space:nowrap;text-shadow:0 1px 4px #0008}.icon{display:grid;place-items:center;width:53px;height:53px;border-radius:17px;background:var(--icon-bg,#646b97);box-shadow:inset 0 1px 0 #ffffff35,0 5px 12px #0b0c1c38;color:#fff;flex-shrink:0}.icon svg{width:27px;height:27px}.icon.small{width:42px;height:42px;border-radius:13px}.icon.small svg{width:21px;height:21px}.app-tile:hover .icon{transform:translateY(-2px);transition:transform .15s}.dock{margin-top:auto;border-radius:25px;padding:12px 8px 10px;background:#b9b6ed20;border:1px solid #ffffff20;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dock .icon{width:47px;height:47px;border-radius:15px}.dock .icon svg{width:23px;height:23px}.nav{height:42px;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;padding:0 15px 5px}.nav button{background:transparent;border:0;padding:8px;color:#eef0ff}.nav button svg{width:17px;height:17px;display:block}.nav-back{position:absolute;left:22px}.nav-home{width:130px;display:grid;place-items:center}.home-line{height:4px;width:110px;border-radius:8px;background:#f2f1f8}.nav-home:hover .home-line{background:#a6a4ff}.save{font-size:11px;color:#b1b1c7;display:flex;align-items:center;gap:7px}.save i{width:6px;height:6px;border-radius:50%;background:#a9edc9;box-shadow:0 0 8px #a9edc960}.save.error i{background:#f8a6a6}.app-page{padding:8px 19px 24px;min-height:100%}.page-header{display:flex;align-items:center;gap:12px;margin:6px 0 22px}.page-header h1{font-size:24px;line-height:1.1;letter-spacing:-.035em;margin:0}.page-header p{margin:4px 0 0;font-size:12px;color:#a6acc3}.back{display:flex;align-items:center;gap:5px;color:#b7bbff;border:0;background:transparent;padding:5px 0;font-size:12px;margin-bottom:14px}.back svg{width:14px;height:14px}.card{background:#232838;border:1px solid #333a4f;border-radius:20px;padding:16px;margin-bottom:13px}.card h2{font-size:14px;margin:0 0 10px}.card p,.hint{font-size:12px;color:#aab1c8;line-height:1.55;margin:6px 0}.form{display:flex;flex-direction:column;gap:13px}.field{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#c5c9da}input{width:100%;min-width:0;border:1px solid #3d465e;border-radius:11px;background:#161b29;color:#f5f5fa;padding:12px;outline:none}input::placeholder{color:#7d859e}.primary,.secondary,.danger{border-radius:11px;border:1px solid transparent;padding:11px 13px;font-size:13px;font-weight:650}.primary{background:#a8a8fa;color:#171831}.secondary{background:#30394f;border-color:#404c68}.danger{background:#49303d;color:#ffb8c2;border-color:#6a4053}.full{width:100%}.list{display:flex;flex-direction:column;gap:9px}.list-item{background:#232838;border:1px solid #333a4f;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:11px}.item-main{display:flex;align-items:center;gap:10px;min-width:0}.app-avatar{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:17px;font-weight:750;color:#fff;flex-shrink:0;background:var(--avatar,#6473a1)}.item-text{flex:1;min-width:0}.item-text strong{display:block;font-size:14px;overflow-wrap:anywhere}.item-text small{display:block;font-size:11px;color:#aab1c8;margin-top:3px}.state{display:flex;align-items:center;gap:4px;font-size:10px;color:#a8b0c4;white-space:nowrap}.state:before{content:"";width:6px;height:6px;border-radius:50%;background:#8790a7}.state.on{color:#a7ecca}.state.on:before{background:#86e2af}.item-actions{display:flex;gap:8px}.item-actions input{padding:8px 10px;flex:1}.item-actions button{flex-shrink:0;padding:8px 11px}.empty{text-align:center;padding:24px 10px;color:#aab1c8;font-size:13px}.label-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff10;font-size:13px}.label-row:last-child{border-bottom:0}.label-row span{color:#aab1c8}.label-row strong{text-align:right;overflow-wrap:anywhere}.big-number{font-size:42px;font-weight:700;letter-spacing:-.05em;margin:3px 0}.meter{height:9px;border-radius:8px;background:#3d465b;overflow:hidden;margin:12px 0}.meter div{height:100%;background:#a8efc9;border-radius:8px;transition:width .25s}.toast{position:absolute;z-index:5;left:12px;right:12px;bottom:46px;background:#30374b;border:1px solid #5a6485;color:#edf0ff;box-shadow:0 6px 20px #0005;border-radius:15px;padding:12px 14px;font-size:12px;line-height:1.4;pointer-events:none;overflow-wrap:anywhere}.toast.error{background:#4b2937;border-color:#94516b}.toast[hidden]{display:none}.loading{padding:45px 20px;text-align:center;color:#ddd}.search-box{margin-bottom:13px}.search-box input{background:#252b3e}.error-box{color:#ffb8c2}.loading button{margin-top:12px}.footnote{font-size:11px;color:#aaaec4;text-align:center;margin:10px 0 0}@media(max-height:780px){.home{gap:13px;padding-top:4px}.greeting h1{font-size:29px}.widget{padding:9px 13px}.ring{width:49px;height:49px}.app-grid{gap:10px 4px}.app-tile{gap:4px}.icon{width:46px;height:46px;border-radius:14px}.icon svg{width:24px;height:24px}.dock{padding:8px}.dock .icon{width:42px;height:42px;border-radius:13px}.home-section{gap:6px}}@media(max-width:370px){.home{padding-left:12px;padding-right:12px}.app-tile{font-size:9px}.app-page{padding-left:13px;padding-right:13px}.status{padding-left:13px;padding-right:13px}}@media(max-height:640px){body{place-items:start center}.phone{height:570px}}
+
+/* Installierte Apps und eigene Logos */
+@media(min-height:781px){.home{gap:15px}.home .app-grid{gap:12px 6px}.home .dock{padding:10px 8px}}
+.app-avatar,.installed-icon{overflow:hidden}.app-avatar img,.installed-icon img{width:100%;height:100%;object-fit:cover;display:block}.installed-icon{font-size:23px;font-weight:750}.installed-tile>span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis}.installed-tile{position:relative}.installed-tile.running::after{content:"";position:absolute;top:2px;right:9px;width:9px;height:9px;border-radius:50%;background:#a7ecca;border:2px solid #39425a}.logo-picker{display:flex;align-items:center;gap:12px}.logo-picker .app-avatar{width:62px;height:62px;border-radius:18px;font-size:23px}.logo-picker>div:last-child{min-width:0;flex:1}.logo-picker input{padding:7px;font-size:11px}.logo-picker .secondary{margin-top:7px;padding:5px 9px;font-size:11px}.logo-note{margin-top:0}.installed-detail .page-header{margin-bottom:20px}.installed-detail .installed-icon{width:58px;height:58px;border-radius:17px}.installed-detail h1{overflow-wrap:anywhere}
+
+/* Externes Ladegerät – reine UI, nutzt den vorhandenen Akkutausch. */
+.stage{gap:10px}
+.phone{height:min(790px,calc(100dvh - 185px))}
+.charge-port{position:absolute;z-index:2;bottom:-1px;left:50%;transform:translateX(-50%);width:30px;height:5px;border-radius:4px;background:#090b10;box-shadow:0 1px 0 #737784}
+.charge-station{width:100%;position:relative;padding-top:49px;isolation:isolate}
+.usb-plug{position:absolute;z-index:2;top:7px;left:50%;width:30px;height:32px;transform:translate(-50%,0);transition:transform .4s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.usb-tip{position:absolute;top:0;left:5px;width:20px;height:10px;border-radius:4px 4px 2px 2px;background:linear-gradient(90deg,#9b9fad,#eef0f4 40%,#999eaa);border:1px solid #878c9b}
+.usb-body{position:absolute;top:9px;left:0;width:30px;height:22px;border-radius:6px;background:linear-gradient(110deg,#c8cad7,#f3f4fa 46%,#a7aab9);box-shadow:0 3px 8px #0007;display:grid;place-items:center;color:#646b7c}
+.usb-body svg{width:13px;height:13px}
+.usb-wire{position:absolute;z-index:-1;left:50%;top:36px;width:8px;height:22px;transform:translateX(-50%);border-radius:5px;background:linear-gradient(90deg,#707484,#b9bbc8 45%,#747889);transition:height .4s,top .4s}
+.stage.is-charging .usb-plug{transform:translate(-50%,-20px)}
+.stage.is-charging .usb-wire{top:16px;height:42px}
+.charge-control{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #3a4050;border-radius:18px;background:#1a1e2a;box-shadow:0 8px 20px #0003}
+.charge-label{min-width:0;display:flex;flex-direction:column;gap:3px;text-align:left}
+.charge-label strong{font-size:12px;color:#e4e6f4}.charge-label small{font-size:10px;color:#a8afc3;white-space:normal}
+.charge-button{flex-shrink:0;display:flex;align-items:center;gap:7px;background:#b9f5d5;color:#142d22;border:0;border-radius:12px;padding:10px 14px;font-size:12px;font-weight:750}
+.charge-button svg{width:17px;height:17px;flex-shrink:0}.charge-button:disabled{opacity:.7}
+.charge-overlay{position:absolute;z-index:6;inset:0;display:grid;place-content:center;justify-items:center;gap:13px;text-align:center;background:radial-gradient(ellipse at center,#1c463bfa,#101a29fa 68%);pointer-events:none;animation:charge-appear .3s ease-out}
+.charge-overlay[hidden]{display:none}
+.charge-orb{width:155px;height:155px;border:2px solid #80f5b5;border-radius:50%;display:grid;place-content:center;justify-items:center;gap:7px;box-shadow:0 0 42px #70f8b334,inset 0 0 38px #70f8b31e;color:#b9f5d5;animation:charge-pulse 1.5s ease-in-out infinite}
+.charge-orb svg{width:32px;height:32px}.charge-orb strong{font-size:32px;letter-spacing:-.05em;line-height:1}.charge-overlay>strong{font-size:16px}.charge-overlay>small{font-size:11px;color:#aac6bb}
+.stage.is-charging .battery-fill{background:#80f5b5;box-shadow:0 0 6px #80f5b5}
+@keyframes charge-appear{from{opacity:0}to{opacity:1}}@keyframes charge-pulse{50%{box-shadow:0 0 58px #70f8b365,inset 0 0 38px #70f8b32e}}
+@media(max-height:640px){.phone{height:570px}}
+@media(prefers-reduced-motion:reduce){.usb-plug,.usb-wire{transition:none}.charge-overlay,.charge-orb{animation:none}}
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="brand"><i></i> Pocket OS</div>
+  <div class="phone"><div class="screen" id="screen">
+    <header class="status"><span id="clock">--:--</span><div class="camera" aria-hidden="true"></div><div class="status-right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9a15 15 0 0 1 18 0M6 13a10 10 0 0 1 12 0M9 17a5 5 0 0 1 6 0" stroke-linecap="round"/><circle cx="12" cy="21" r=".8" fill="currentColor"/></svg><span id="status-percent">–</span><div class="battery-symbol" aria-hidden="true"><div class="battery-fill" id="battery-fill"></div></div></div></header>
+    <div class="content" id="content"><div class="loading">Smartphone wird gestartet …</div></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <div class="charge-overlay" id="charge-overlay" role="status" aria-live="polite" hidden><div class="charge-orb"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 2 4.8 13h6.1L10 22l9.2-12H13z"/></svg><strong id="charge-percent">–</strong></div><strong id="charge-title">Ladegerät verbunden</strong><small id="charge-message">Akku wird aufgeladen …</small></div>
+    <nav class="nav" aria-label="Smartphone-Navigation"><button class="nav-back" id="nav-back" title="Zurück" aria-label="Zurück"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><button class="nav-home" id="nav-home" aria-label="Startbildschirm" title="Startbildschirm"><span class="home-line"></span></button></nav>
+  </div><span class="charge-port" aria-hidden="true"></span></div>
+  <div class="charge-station" aria-label="Externes Ladegerät">
+    <div class="usb-wire" aria-hidden="true"></div><div class="usb-plug" aria-hidden="true"><span class="usb-tip"></span><span class="usb-body"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 2 4.8 13h6.1L10 22l9.2-12H13z"/></svg></span></div>
+    <div class="charge-control"><div class="charge-label"><strong>USB-C Ladegerät</strong><small id="charger-status">Nicht verbunden</small></div><button class="charge-button" id="charge-button" type="button" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 2 4.8 13h6.1L10 22l9.2-12H13z"/></svg><span id="charge-button-label">Aufladen</span></button></div>
+  </div>
+  <div class="save" id="save"><i></i><span>JSON wird geladen …</span></div>
+</main>
+<script>
+// Die eingebauten Apps sind die Benutzeroberfläche der vorhandenen TypeScript-Funktionen.
+const paths = {
+ install:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
+ search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
+ apps:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+ update:'<path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 14-2l1 6M19 16a8 8 0 0 1-14 2l-1-6"/>',
+ delete:'<path d="M4 7h16M9 7V4h6v3m3 0-1 14H7L6 7m4 4v6m4-6v6"/>',
+ start:'<path d="m8 5 12 7-12 7z" fill="currentColor" stroke="none"/>',
+ stop:'<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/>',
+ usage:'<path d="M3 17h4l3-10 4 13 3-8h4"/>',
+ battery:'<rect x="3" y="6" width="17" height="12" rx="3"/><path d="M22 10v4m-9-5-3 4h3l-2 3"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/>',
+ back:'<path d="m15 5-7 7 7 7"/>'
+};
+const catalog = {
+ install:{name:'Installieren',subtitle:'Neue App hinzufügen',color:'linear-gradient(145deg,#82c8ff,#4779dc)'},
+ search:{name:'Suchen',subtitle:'Installierte Apps finden',color:'linear-gradient(145deg,#a49dff,#6862ce)'},
+ apps:{name:'Meine Apps',subtitle:'Alle installierten Apps',color:'linear-gradient(145deg,#75ddc7,#288f8b)'},
+ update:{name:'Updates',subtitle:'App-Version ändern',color:'linear-gradient(145deg,#e7b5ff,#995dc9)'},
+ delete:{name:'Löschen',subtitle:'App deinstallieren',color:'linear-gradient(145deg,#fa9eaa,#c45173)'},
+ start:{name:'Starten',subtitle:'App im Hintergrund starten',color:'linear-gradient(145deg,#8de0a9,#45975f)'},
+ stop:{name:'Stoppen',subtitle:'Laufende App beenden',color:'linear-gradient(145deg,#ffbb82,#c67443)'},
+ usage:{name:'Nutzung',subtitle:'Akkuverbrauch simulieren',color:'linear-gradient(145deg,#9aa9ef,#5b6eb9)'},
+ battery:{name:'Akku',subtitle:'Ladestand und Akkutausch',color:'linear-gradient(145deg,#9ae8ba,#32966f)'},
+ info:{name:'Info',subtitle:'Informationen zum Smartphone',color:'linear-gradient(145deg,#9fa9c6,#59667f)'}
+};
+const $ = id => document.getElementById(id);
+let stand = null, page = 'home', busy = false, toastTimer, selectedApp = null;
+// PNG-Dateien aus dem Ordner apps/ für vorinstallierte Apps.
+const preinstalledApps = new Set(['youtube','spotify','whatsapp','tiktok','instagram','chatgpt','snapchat']);
+function brandLogo(name){
+ const key=name.trim().toLowerCase();
+ return preinstalledApps.has(key) ? `/apps/${key}.png` : null;
+}
+function logoFor(app){return typeof app.logo==='string' && /^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(app.logo)?app.logo:brandLogo(app.name);}
+function appAvatar(app,cls='app-avatar'){
+ const avatar=el('span',cls,app.name.charAt(0).toUpperCase());
+ const hue=Array.from(app.name).reduce((sum,c)=>sum+c.codePointAt(0),0)%360;
+ avatar.style.setProperty('--avatar',`hsl(${hue} 36% 43%)`);avatar.style.setProperty('--icon-bg',`hsl(${hue} 36% 43%)`);
+ const src=logoFor(app);if(src){const img=el('img');img.alt='';img.src=src;img.onerror=()=>{img.remove();avatar.textContent=app.name.charAt(0).toUpperCase();};avatar.replaceChildren(img);}return avatar;
+}
+// Bilder werden lokal auf 128 x 128 Pixel verkleinert und als PNG gespeichert.
+async function readLogo(file){
+ if(!file || !file.size)return null;
+ if(!['image/png','image/jpeg','image/webp','image/gif'].includes(file.type))throw Error('Bitte PNG, JPG, WebP oder GIF wählen.');
+ if(file.size>10*1024*1024)throw Error('Das Bild darf maximal 10 MB groß sein.');
+ const url=URL.createObjectURL(file);
+ try{const img=new Image();img.src=url;await img.decode();const canvas=document.createElement('canvas');canvas.width=canvas.height=128;const ctx=canvas.getContext('2d');const side=Math.min(img.naturalWidth,img.naturalHeight);ctx.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,128,128);return canvas.toDataURL('image/png');}finally{URL.revokeObjectURL(url);}
+}
+function bindInstall(){
+ const form=$('install-form'), file=$('logo-file'), preview=$('logo-preview');let logo=null,pending=false,revision=0;
+ function show(){preview.replaceChildren(appAvatar({name:form.elements.name.value.trim()||'?',logo}));}
+ form.elements.name.oninput=show;
+ file.onchange=async()=>{const rev=++revision;pending=true;logo=null;show();try{const result=await readLogo(file.files[0]);if(rev===revision)logo=result;}catch(e){if(rev===revision){file.value='';toast(e.message,true);}}finally{if(rev===revision){pending=false;show();}}};
+ $('logo-clear').onclick=()=>{revision++;pending=false;logo=null;file.value='';show();};
+ bindForm('install-form',async(d,f)=>{if(pending){toast('Das Logo wird noch verarbeitet.',true);return;}if(await action('/api/apps','POST',{name:d.get('name'),version:d.get('version'),verbrauch:Number(d.get('verbrauch')),logo},'App installiert.')){f.reset();revision++;pending=false;logo=null;show();}});show();
+}
+function renderInstalled(){
+ const app=stand.apps.find(a=>a.name===selectedApp);if(!app){goHome();return;}
+ $('content').innerHTML=`<article class="app-page installed-detail"><button class="back" data-page="home">${icon('back')} Startbildschirm</button><header class="page-header" id="installed-header"></header><div class="card" id="installed-info"><h2>App-Informationen</h2></div><div class="card" id="installed-actions"></div><p class="hint">Diese App wird nur simuliert. Sie öffnet keinen echten Dienst.</p></article>`;
+ const title=el('div');title.append(el('h1','',app.name),el('p','',app.laeuft?'Aktiv':'Inaktiv'));$('installed-header').append(appAvatar(app,'icon installed-icon'),title);
+ detail($('installed-info'),'Version',app.version);detail($('installed-info'),'Verbrauch',app.verbrauch+' mAh/h');
+ $('installed-actions').append(btn(app.laeuft?'Stoppen':'Starten','primary full',()=>action(app.laeuft?'/api/stoppen':'/api/starten','POST',{name:app.name},app.name+(app.laeuft?' gestoppt.':' gestartet.'))));
+}
+function icon(key){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[key]}</svg>`;}
+function appIcon(key,small=false){return `<span class="icon${small?' small':''}" style="--icon-bg:${catalog[key].color}">${icon(key)}</span>`;}
+function tile(key){return `<button class="app-tile" data-page="${key}">${appIcon(key)}<span>${catalog[key].name}</span></button>`;}
+function setSave(text,error=false){$('save').querySelector('span').textContent=text;$('save').classList.toggle('error',error);}
+function toast(text,error=false){clearTimeout(toastTimer);const el=$('toast');el.textContent=text;el.hidden=false;el.classList.toggle('error',error);toastTimer=setTimeout(()=>el.hidden=true,3500);}
+function tick(){const now=new Date();$('clock').textContent=now.toLocaleTimeString('de-AT',{hour:'2-digit',minute:'2-digit'});if($('date'))$('date').textContent=now.toLocaleDateString('de-AT',{weekday:'long',day:'numeric',month:'long'});}
+function status(){const pct=Math.round(stand.akku.ladestand);$('status-percent').textContent=pct+'%';$('battery-fill').style.width=pct+'%';}
+function openPage(key){if(!stand || busy)return;page=key;render();$('content').scrollTop=0;}
+function goHome(){openPage('home');}
+function render(){status();$('screen').classList.toggle('in-app',page!=='home');$('nav-back').hidden=page==='home';if(page==='home')renderHome();else if(page==='installed')renderInstalled();else renderApp();}
+function renderHome(){
+ $('content').innerHTML=`<div class="home"><div class="greeting"><div class="date" id="date"></div><h1>Mein Handy.</h1></div>
+ <button class="widget" data-page="battery"><div class="ring" id="ring"><span id="ring-percent"></span></div><div class="widget-info"><strong id="home-model"></strong><small id="home-stats"></small><small id="home-capacity"></small></div><span class="widget-arrow">›</span></button>
+ <div class="home-section"><p class="section-title">Verwaltung</p><div class="app-grid">${['install','search','apps','update','delete','start','stop','usage'].map(tile).join('')}</div></div>
+ <div class="home-section"><p class="section-title">Installierte Apps</p><div class="app-grid" id="installed-grid"></div></div>
+ <div class="dock" aria-label="Schnellzugriff">${['battery','info','apps'].map(tile).join('')}</div></div>`;
+ const grid=$('installed-grid');if(!stand.apps.length)grid.append(el('p','hint','Keine Apps installiert.'));for(const a of stand.apps){const b=btn('', 'app-tile installed-tile'+(a.laeuft?' running':''),()=>{selectedApp=a.name;openPage('installed');});b.append(appAvatar(a,'icon installed-icon'),el('span','',a.name));b.title=a.name;grid.append(b);}
+ const pct=Math.round(stand.akku.ladestand);$('ring').style.setProperty('--charge',pct+'%');$('ring-percent').textContent=pct+'%';$('home-model').textContent=stand.modell;$('home-stats').textContent=stand.apps.length+' Apps installiert · '+stand.apps.filter(a=>a.laeuft).length+' aktiv';$('home-capacity').textContent=stand.speicher+' GB · '+stand.akku.kapazitaet+' mAh';tick();
+}
+function formField(label,name,type='text',extra=''){return `<label class="field">${label}<input name="${name}" type="${type}" ${extra} required></label>`;}
+function renderApp(){const a=catalog[page];$('content').innerHTML=`<article class="app-page"><button class="back" data-page="home">${icon('back')} Startbildschirm</button><header class="page-header">${appIcon(page,true)}<div><h1>${a.name}</h1><p>${a.subtitle}</p></div></header><div id="app-body"></div></article>`;const body=$('app-body');
+ switch(page){
+ case 'install':body.innerHTML=`<div class="card"><h2>App hinzufügen</h2><form class="form" id="install-form">${formField('Name','name','text','placeholder="z. B. Discord"')}${formField('Version','version','text','placeholder="1.0"')}${formField('Verbrauch (mAh/h)','verbrauch','number','min="0" step="any" placeholder="100"')}<label class="field" for="logo-file">App-Logo (optional)</label><div class="logo-picker"><div id="logo-preview"></div><div><input id="logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><button type="button" class="secondary" id="logo-clear">Logo entfernen</button></div></div><p class="hint logo-note">PNG, JPG, WebP oder GIF · max. 10 MB. Ohne Bild wird das Standard-Logo oder ein Buchstabe verwendet.</p><button class="primary full" type="submit">Installieren</button></form></div><p class="hint">Die neue App erscheint danach auf dem Startbildschirm und unter „Meine Apps“. Das Logo wird automatisch gespeichert.</p>`;bindInstall();break;
+ case 'search':body.innerHTML='<div class="search-box"><input id="search-input" type="search" placeholder="App-Namen eingeben …" aria-label="Apps suchen"></div><p class="hint" id="search-count"></p><div class="list" id="app-list"></div>'; $('search-input').oninput=renderList;renderList();break;
+ case 'apps':case 'update':case 'delete':case 'start':case 'stop':body.innerHTML='<p class="hint" id="list-count"></p><div class="list" id="app-list"></div>';renderList();break;
+ case 'usage':renderUsage(body);break;
+ case 'battery':renderBattery(body);break;
+ case 'info':renderInfo(body);break;
+ }
+}
+function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;}
+function btn(text,cls,fn){const b=el('button',cls,text);b.type='button';b.onclick=fn;return b;}
+function renderList(){const list=$('app-list');if(!list)return;let items=stand.apps;const q=page==='search'?$('search-input').value.toLowerCase():'';if(page==='search')items=items.filter(a=>a.name.toLowerCase().startsWith(q));if(page==='start')items=items.filter(a=>!a.laeuft);if(page==='stop')items=items.filter(a=>a.laeuft);const count=$('search-count')||$('list-count');count.textContent=items.length+' '+(items.length===1?'App':'Apps')+(page==='search'?' gefunden':' verfügbar');list.replaceChildren();if(!items.length){list.append(el('div','empty',page==='start'?'Alle Apps laufen bereits.':page==='stop'?'Keine App läuft gerade.':'Keine Apps gefunden.'));return;}
+ for(const a of items){const item=el('div','list-item'),main=el('div','item-main'),avatar=appAvatar(a);const info=el('div','item-text');info.append(el('strong','',a.name),el('small','',`Version ${a.version} · ${a.verbrauch} mAh/h`));main.append(avatar,info,el('span','state'+(a.laeuft?' on':''),a.laeuft?'Aktiv':'Inaktiv'));item.append(main);
+ const row=el('div','item-actions');if(page==='update'){const input=el('input');input.value=a.version;input.setAttribute('aria-label','Neue Version für '+a.name);row.append(input,btn('Update','primary',()=>action('/api/apps','PATCH',{name:a.name,version:input.value},a.name+' aktualisiert.')));}
+ if(page==='delete')row.append(btn('Deinstallieren','danger full',()=>{if(confirm(a.name+' wirklich deinstallieren?'))action('/api/apps','DELETE',{name:a.name},a.name+' deinstalliert.');}));
+ if(page==='start'||page==='stop'){const start=page==='start';row.append(btn(start?'Starten':'Stoppen',start?'primary full':'secondary full',()=>action(start?'/api/starten':'/api/stoppen','POST',{name:a.name},a.name+(start?' gestartet.':' gestoppt.'))));}
+ if(row.children.length)item.append(row);list.append(item);}
+}
+function bindForm(id,fn){$(id).onsubmit=async e=>{e.preventDefault();if(!busy)await fn(new FormData(e.target),e.target);};}
+function detail(parent,label,value){const row=el('div','label-row');row.append(el('span','',label),el('strong','',String(value)));parent.append(row);}
+function renderUsage(body){const active=stand.apps.filter(a=>a.laeuft);const total=active.reduce((sum,a)=>sum+a.verbrauch,0);body.innerHTML=`<div class="card"><h2>Aktueller Verbrauch</h2><div class="big-number" id="usage-total"></div><p id="usage-active"></p></div><div class="card"><h2>Nutzung simulieren</h2><form class="form" id="usage-form">${formField('Dauer in Stunden','stunden','number','min="0.01" step="any" value="1"')}<p class="hint" id="usage-preview"></p><button class="primary full">Verbrauch berechnen</button></form></div><p class="hint">Nur gestartete Apps verbrauchen Akku. Apps laufen weiter, bis du sie unter „Stoppen“ beendest.</p>`;$('usage-total').textContent=total+' mAh/h';$('usage-active').textContent=active.length+' aktive Apps · Akku: '+stand.akku.ladestand.toFixed(2)+' %';const input=$('usage-form').elements.stunden;function preview(){const hours=Number(input.value);$('usage-preview').textContent=hours>0&&Number.isFinite(hours)?'Voraussichtlicher Verbrauch: '+(total*hours).toFixed(2)+' mAh':'';}input.oninput=preview;preview();bindForm('usage-form',d=>action('/api/benutzen','POST',{stunden:Number(d.get('stunden'))},'Akkuverbrauch berechnet.'));}
+function renderBattery(body){body.innerHTML=`<div class="card"><h2>Akkustand</h2><div class="big-number" id="battery-value"></div><div class="meter"><div id="battery-meter"></div></div><div id="battery-details"></div></div><div class="card"><h2>Akku ersetzen</h2><form class="form" id="battery-form">${formField('Neue Kapazität (mAh)','kapazitaet','number','min="1" step="1" value="5000"')}<button class="primary full">Akku ersetzen</button></form><p class="hint">Für normales Aufladen nutze das USB-C-Ladegerät unter dem Handy. Hier kannst du zusätzlich die Kapazität ändern. Ein neuer Akku hat 0 Ladezyklen.</p></div>`;$('battery-value').textContent=stand.akku.ladestand.toFixed(2)+' %';$('battery-meter').style.width=stand.akku.ladestand+'%';detail($('battery-details'),'Kapazität',stand.akku.kapazitaet+' mAh');detail($('battery-details'),'Ladezyklen',stand.akku.ladezyklen);bindForm('battery-form',d=>action('/api/akku','POST',{kapazitaet:Number(d.get('kapazitaet'))},'Akku ersetzt.'));}
+function renderInfo(body){body.innerHTML='<div class="card"><h2>Geräteinformationen</h2><div id="device-details"></div></div><div class="card"><h2>Datenspeicherung</h2><p>Alle Änderungen werden in der lokalen Datei stand.json gespeichert und beim Neustart wieder geladen.</p><p>Pocket OS · Smartphone-Simulation</p></div>';const d=$('device-details');detail(d,'Modell',stand.modell);detail(d,'Speicher',stand.speicher+' GB');detail(d,'Display',stand.displaygroesse+' Zoll');detail(d,'Installierte Apps',stand.apps.length);detail(d,'Aktive Apps',stand.apps.filter(a=>a.laeuft).length);}
+async function action(url,method,data,success,charging=false){if(busy)return false;busy=true;const disabled=[...document.querySelectorAll('button:not(:disabled)')];disabled.forEach(b=>b.disabled=true);setSave('Wird gespeichert …');try{if(charging)await wait(430);const res=await fetch(url,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const result=await res.json();if(!res.ok)throw Error(result.fehler||'Aktion fehlgeschlagen');stand=result;status();if(page==='home'){const pct=Math.round(stand.akku.ladestand);$('ring').style.setProperty('--charge',pct+'%');$('ring-percent').textContent=pct+'%';$('home-capacity').textContent=stand.speicher+' GB · '+stand.akku.kapazitaet+' mAh';}else if(page==='installed')renderInstalled();else if(page==='update'||page==='delete'||page==='start'||page==='stop')renderList();else if(page==='usage'||page==='battery'){const input=$('app-body').querySelector('input');const value=input?.value;renderApp();if(page==='usage'&&value!==undefined){const next=$('usage-form').elements.stunden;next.value=value;next.oninput();}}setSave('In stand.json gespeichert');if(charging){$('charge-percent').textContent=Math.round(stand.akku.ladestand)+'%';$('charge-title').textContent='Vollständig aufgeladen';$('charge-message').textContent='Ladevorgang abgeschlossen';$('charger-status').textContent='Akku voll';await wait(1350);}toast(success);return true;}catch(e){setSave('Änderung nicht bestätigt',true);toast(e.message,true);return false;}finally{busy=false;disabled.forEach(b=>b.disabled=false);}}
+// Der externe Ladebutton verwendet die bestehende Methode ersetzeAkku().
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+$('charge-button').onclick = async () => {
+ if (!stand || busy) return;
+ const stage = document.querySelector('.stage');
+ stage.classList.add('is-charging');
+ $('charger-status').textContent = 'Verbunden · lädt …';
+ $('charge-button-label').textContent = 'Lädt …';
+ $('charge-percent').textContent = Math.round(stand.akku.ladestand) + '%';
+ $('charge-title').textContent = 'Ladegerät verbunden';
+ $('charge-message').textContent = 'Akku wird aufgeladen …';
+ $('charge-overlay').hidden = false;
+ try {
+  await action('/api/akku','POST',{kapazitaet:stand.akku.kapazitaet},'Akku vollständig aufgeladen.',true);
+ } finally {
+  stage.classList.remove('is-charging');
+  $('charge-overlay').hidden = true;
+  $('charger-status').textContent = 'Nicht verbunden';
+  $('charge-button-label').textContent = 'Aufladen';
+ }
+};
+$('content').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)openPage(b.dataset.page);});$('nav-home').onclick=goHome;$('nav-back').onclick=goHome;document.addEventListener('keydown',e=>{if(e.key==='Escape')goHome();});
+async function init(){try{const res=await fetch('/api/stand');if(!res.ok)throw Error('Serverfehler');stand=await res.json();render();$('charge-button').disabled=false;setSave('stand.json geladen');}catch(e){setSave('Keine Serververbindung',true);$('content').innerHTML='<div class="loading error-box">Stand konnte nicht geladen werden.<br><button class="secondary" id="retry">Erneut versuchen</button></div>';$('retry').onclick=init;}}
+tick();setInterval(tick,1000);init();
+</script>
+</body>
+</html>
