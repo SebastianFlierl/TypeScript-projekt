@@ -16,6 +16,10 @@ console.log("║   \x1b[35m[01]\x1b[36m  akku.ts loaded                         
 console.log("║   \x1b[35m[02]\x1b[36m  app.ts loaded                                ║");
 console.log("║   \x1b[35m[03]\x1b[36m  smartphone.ts loaded                         ║");
 console.log("║   \x1b[35m[04]\x1b[36m  main.ts loaded                               ║");
+console.log("║   \x1b[35m[04]\x1b[36m  server.ts loaded                             ║");
+console.log("║   \x1b[35m[04]\x1b[36m  index.html loaded                            ║");
+console.log("║   \x1b[35m[04]\x1b[36m  stand.json loaded                            ║");
+console.log("║   \x1b[35m[04]\x1b[36m  deno.json loaded                             ║");
 console.log("║                                                      ║");
 console.log("╠══════════════════════════════════════════════════════╣");
 console.log("║   STATUS: \x1b[32mTEST STARTED\x1b[36m                               ║");
