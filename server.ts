@@ -102,6 +102,10 @@ function fehler(text: string, status = 400) {
 function text(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
 }
+// Version als String beibehalten, damit z. B. 1.2.3 oder 1.0 erhalten bleiben.
+function istVersion(version: string): boolean {
+  return /^[0-9]+([.][0-9]+)*$/.test(version);
+}
 function istZahl(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value) && value >= 0;
 }
@@ -142,7 +146,8 @@ Deno.serve({ hostname: "127.0.0.1", port: 8000 }, async (request) => {
   if (pfad === "/api/apps" && methode === "POST") {
     // CREATE
     const version = text(daten.version);
-    if (!name || !version || !istZahl(daten.verbrauch)) return fehler("Name, Version und Verbrauch prüfen.");
+    if (!name || !istZahl(daten.verbrauch)) return fehler("Name und Verbrauch prüfen.");
+    if (!istVersion(version)) return fehler("Version: Nur Zahlen und Punkte erlaubt, z. B. 1.0 oder 2.4.1.");
     if (app) return fehler("App ist bereits installiert.", 409);
     // Eigene Logos werden als verkleinerte PNG-Bilder in JSON gespeichert.
     const logo = daten.logo ?? null;
@@ -155,7 +160,7 @@ Deno.serve({ hostname: "127.0.0.1", port: 8000 }, async (request) => {
     // UPDATE
     if (!app) return fehler("App nicht gefunden.", 404);
     const version = text(daten.version);
-    if (!version) return fehler("Bitte eine Version eingeben.");
+    if (!istVersion(version)) return fehler("Version: Nur Zahlen und Punkte erlaubt, z. B. 1.0 oder 2.4.1.");
     neu.updateApp(name, version);
   } else if (pfad === "/api/apps" && methode === "DELETE") {
     // DELETE

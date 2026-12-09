@@ -104,10 +104,22 @@ async function readLogo(file){
  const url=URL.createObjectURL(file);
  try{const img=new Image();img.src=url;await img.decode();const canvas=document.createElement('canvas');canvas.width=canvas.height=128;const ctx=canvas.getContext('2d');const side=Math.min(img.naturalWidth,img.naturalHeight);ctx.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,128,128);return canvas.toDataURL('image/png');}finally{URL.revokeObjectURL(url);}
 }
+// Versionsnummern bestehen aus Ziffern und optionalen Punkten (z. B. 1.2.3).
+function bindVersionInput(input){
+ input.inputMode='decimal';
+ input.pattern='[0-9]+([.][0-9]+)*';
+ input.required=true;
+ input.title='Nur Zahlen und Punkte, z. B. 1.0 oder 2.4.1';
+ input.addEventListener('input',()=>{
+  const clean=input.value.replace(/[^0-9.]/g,'');
+  if(clean!==input.value){input.value=clean;toast('Nur Zahlen und Punkte sind erlaubt.',true);}
+ });
+}
 function bindInstall(){
  const form=$('install-form'), file=$('logo-file'), preview=$('logo-preview');let logo=null,pending=false,revision=0;
  function show(){preview.replaceChildren(appAvatar({name:form.elements.name.value.trim()||'?',logo}));}
  form.elements.name.oninput=show;
+ bindVersionInput(form.elements.version);
  file.onchange=async()=>{const rev=++revision;pending=true;logo=null;show();try{const result=await readLogo(file.files[0]);if(rev===revision)logo=result;}catch(e){if(rev===revision){file.value='';toast(e.message,true);}}finally{if(rev===revision){pending=false;show();}}};
  $('logo-clear').onclick=()=>{revision++;pending=false;logo=null;file.value='';show();};
  bindForm('install-form',async(d,f)=>{if(pending){toast('Das Logo wird noch verarbeitet.',true);return;}if(await action('/api/apps','POST',{name:d.get('name'),version:d.get('version'),verbrauch:Number(d.get('verbrauch')),logo},'App installiert.')){f.reset();revision++;pending=false;logo=null;show();}});show();
@@ -153,7 +165,7 @@ function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.cla
 function btn(text,cls,fn){const b=el('button',cls,text);b.type='button';b.onclick=fn;return b;}
 function renderList(){const list=$('app-list');if(!list)return;let items=stand.apps;const q=page==='search'?$('search-input').value.toLowerCase():'';if(page==='search')items=items.filter(a=>a.name.toLowerCase().startsWith(q));if(page==='start')items=items.filter(a=>!a.laeuft);if(page==='stop')items=items.filter(a=>a.laeuft);const count=$('search-count')||$('list-count');count.textContent=items.length+' '+(items.length===1?'App':'Apps')+(page==='search'?' gefunden':' verfügbar');list.replaceChildren();if(!items.length){list.append(el('div','empty',page==='start'?'Alle Apps laufen bereits.':page==='stop'?'Keine App läuft gerade.':'Keine Apps gefunden.'));return;}
  for(const a of items){const item=el('div','list-item'),main=el('div','item-main'),avatar=appAvatar(a);const info=el('div','item-text');info.append(el('strong','',a.name),el('small','',`Version ${a.version} · ${a.verbrauch} mAh/h`));main.append(avatar,info,el('span','state'+(a.laeuft?' on':''),a.laeuft?'Aktiv':'Inaktiv'));item.append(main);
- const row=el('div','item-actions');if(page==='update'){const input=el('input');input.value=a.version;input.setAttribute('aria-label','Neue Version für '+a.name);row.append(input,btn('Update','primary',()=>action('/api/apps','PATCH',{name:a.name,version:input.value},a.name+' aktualisiert.')));}
+ const row=el('div','item-actions');if(page==='update'){const input=el('input');input.value=a.version;input.setAttribute('aria-label','Neue Version für '+a.name);bindVersionInput(input);row.append(input,btn('Update','primary',()=>{if(input.reportValidity())action('/api/apps','PATCH',{name:a.name,version:input.value},a.name+' aktualisiert.');}));}
  if(page==='delete')row.append(btn('Deinstallieren','danger full',()=>{if(confirm(a.name+' wirklich deinstallieren?'))action('/api/apps','DELETE',{name:a.name},a.name+' deinstalliert.');}));
  if(page==='start'||page==='stop'){const start=page==='start';row.append(btn(start?'Starten':'Stoppen',start?'primary full':'secondary full',()=>action(start?'/api/starten':'/api/stoppen','POST',{name:a.name},a.name+(start?' gestartet.':' gestoppt.'))));}
  if(row.children.length)item.append(row);list.append(item);}
