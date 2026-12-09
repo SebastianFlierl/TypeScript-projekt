@@ -3,13 +3,15 @@ export class App { // export: Damit Smartphone und main.ts die Klasse nutzen kö
     private _name: string;
     private _version: string;
     private _verbrauch: number; // Verbrauch pro Stunde in mAh.
+    private _logo: string | null; // Optionales eigenes Logo als Data-URL.
     private _laeuft: boolean; // true = läuft, false = gestoppt.
 
     // Aufruf in main.ts mit new App("YouTube", "1.0", 400) usw.
-    constructor(name: string, version: string, verbrauch: number) {
+    constructor(name: string, version: string, verbrauch: number, logo: string | null = null) {
         this._name = name;
         this._version = version;
         this._verbrauch = verbrauch;
+        this._logo = logo;
         this._laeuft = false; // Eine neue App ist zunächst nicht gestartet.
     }
 
@@ -29,6 +31,10 @@ export class App { // export: Damit Smartphone und main.ts die Klasse nutzen kö
 
     get verbrauch(): number {
         return this._verbrauch; // Wird in smartphone.ts bei benutzen() gebraucht.
+    }
+
+    get logo(): string | null {
+        return this._logo;
     }
 
     get laeuft(): boolean {

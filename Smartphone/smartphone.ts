@@ -24,6 +24,13 @@ export class Smartphone { // export: Die Klasse kann in main.ts importiert werde
     this._apps = []; // Am Anfang ist noch keine App installiert.
   }
 
+  // Liefert den aktuellen Zustand für die Weboberfläche und die JSON-Datei.
+  get modell(): string { return this._modell; }
+  get speicher(): number { return this._speicher; }
+  get displaygroesse(): number { return this._displaygroesse; }
+  get akku(): Akku { return this._akku; }
+  get apps(): readonly App[] { return this._apps; }
+
   // Aufruf in main.ts: smartphone.installiereApp(youtube) usw.
   installiereApp(app: App) {
     if (
